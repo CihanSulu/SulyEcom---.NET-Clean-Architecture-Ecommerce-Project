@@ -1,0 +1,2 @@
+C:\Users\ASL\Desktop\SulyEcom\SulyEcom.API\wwwroot\uploads\config\favicon.png
+C:\Users\ASL\Desktop\SulyEcom\SulyEcom.API\wwwroot\uploads\config\logo.jpg

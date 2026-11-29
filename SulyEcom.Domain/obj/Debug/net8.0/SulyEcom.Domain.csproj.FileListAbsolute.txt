@@ -1,0 +1,11 @@
+C:\Users\ASL\Desktop\SulyEcom\SulyEcom.Domain\bin\Debug\net8.0\SulyEcom.Domain.deps.json
+C:\Users\ASL\Desktop\SulyEcom\SulyEcom.Domain\bin\Debug\net8.0\SulyEcom.Domain.dll
+C:\Users\ASL\Desktop\SulyEcom\SulyEcom.Domain\bin\Debug\net8.0\SulyEcom.Domain.pdb
+C:\Users\ASL\Desktop\SulyEcom\SulyEcom.Domain\obj\Debug\net8.0\SulyEcom.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ASL\Desktop\SulyEcom\SulyEcom.Domain\obj\Debug\net8.0\SulyEcom.Domain.AssemblyInfoInputs.cache
+C:\Users\ASL\Desktop\SulyEcom\SulyEcom.Domain\obj\Debug\net8.0\SulyEcom.Domain.AssemblyInfo.cs
+C:\Users\ASL\Desktop\SulyEcom\SulyEcom.Domain\obj\Debug\net8.0\SulyEcom.Domain.csproj.CoreCompileInputs.cache
+C:\Users\ASL\Desktop\SulyEcom\SulyEcom.Domain\obj\Debug\net8.0\SulyEcom.Domain.dll
+C:\Users\ASL\Desktop\SulyEcom\SulyEcom.Domain\obj\Debug\net8.0\refint\SulyEcom.Domain.dll
+C:\Users\ASL\Desktop\SulyEcom\SulyEcom.Domain\obj\Debug\net8.0\SulyEcom.Domain.pdb
+C:\Users\ASL\Desktop\SulyEcom\SulyEcom.Domain\obj\Debug\net8.0\ref\SulyEcom.Domain.dll

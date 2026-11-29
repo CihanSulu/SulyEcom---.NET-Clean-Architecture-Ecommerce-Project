@@ -1,0 +1,104 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\ASL\\Desktop\\SulyEcom\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8ECBA598-2192-4ADE-94C9-48D764B7E3DF}|SulyEcom.Persistence\\SulyEcom.Persistence.csproj|c:\\users\\asl\\desktop\\sulyecom\\sulyecom.persistence\\files\\fileservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8ECBA598-2192-4ADE-94C9-48D764B7E3DF}|SulyEcom.Persistence\\SulyEcom.Persistence.csproj|solutionrelative:sulyecom.persistence\\files\\fileservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E32A7102-97D0-469E-9ECF-B803120E1E79}|SulyEcom.Application\\SulyEcom.Application.csproj|c:\\users\\asl\\desktop\\sulyecom\\sulyecom.application\\features\\guest\\siteconfigs\\siteconfigservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E32A7102-97D0-469E-9ECF-B803120E1E79}|SulyEcom.Application\\SulyEcom.Application.csproj|solutionrelative:sulyecom.application\\features\\guest\\siteconfigs\\siteconfigservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E32A7102-97D0-469E-9ECF-B803120E1E79}|SulyEcom.Application\\SulyEcom.Application.csproj|c:\\users\\asl\\desktop\\sulyecom\\sulyecom.application\\interfaces\\features\\guest\\siteconfigs\\isiteconfigservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E32A7102-97D0-469E-9ECF-B803120E1E79}|SulyEcom.Application\\SulyEcom.Application.csproj|solutionrelative:sulyecom.application\\interfaces\\features\\guest\\siteconfigs\\isiteconfigservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C781BBFB-72C9-4E71-A213-BE27A0207B68}|SulyEcom.API\\SulyEcom.API.csproj|c:\\users\\asl\\desktop\\sulyecom\\sulyecom.api\\controllers\\guest\\siteconfigs\\siteconfigscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C781BBFB-72C9-4E71-A213-BE27A0207B68}|SulyEcom.API\\SulyEcom.API.csproj|solutionrelative:sulyecom.api\\controllers\\guest\\siteconfigs\\siteconfigscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{13b12e3e-c1b4-4539-9371-4fe9a0d523fc}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "FileService.cs",
+              "DocumentMoniker": "C:\\Users\\ASL\\Desktop\\SulyEcom\\SulyEcom.Persistence\\Files\\FileService.cs",
+              "RelativeDocumentMoniker": "SulyEcom.Persistence\\Files\\FileService.cs",
+              "ToolTip": "C:\\Users\\ASL\\Desktop\\SulyEcom\\SulyEcom.Persistence\\Files\\FileService.cs",
+              "RelativeToolTip": "SulyEcom.Persistence\\Files\\FileService.cs",
+              "ViewState": "AgIAAJgBAAAAAAAAAAAnwK0BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T19:54:06.465Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "SiteConfigsController.cs",
+              "DocumentMoniker": "C:\\Users\\ASL\\Desktop\\SulyEcom\\SulyEcom.API\\Controllers\\Guest\\SiteConfigs\\SiteConfigsController.cs",
+              "RelativeDocumentMoniker": "SulyEcom.API\\Controllers\\Guest\\SiteConfigs\\SiteConfigsController.cs",
+              "ToolTip": "C:\\Users\\ASL\\Desktop\\SulyEcom\\SulyEcom.API\\Controllers\\Guest\\SiteConfigs\\SiteConfigsController.cs",
+              "RelativeToolTip": "SulyEcom.API\\Controllers\\Guest\\SiteConfigs\\SiteConfigsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T19:45:47.222Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ISiteConfigService.cs",
+              "DocumentMoniker": "C:\\Users\\ASL\\Desktop\\SulyEcom\\SulyEcom.Application\\Interfaces\\Features\\Guest\\SiteConfigs\\ISiteConfigService.cs",
+              "RelativeDocumentMoniker": "SulyEcom.Application\\Interfaces\\Features\\Guest\\SiteConfigs\\ISiteConfigService.cs",
+              "ToolTip": "C:\\Users\\ASL\\Desktop\\SulyEcom\\SulyEcom.Application\\Interfaces\\Features\\Guest\\SiteConfigs\\ISiteConfigService.cs",
+              "RelativeToolTip": "SulyEcom.Application\\Interfaces\\Features\\Guest\\SiteConfigs\\ISiteConfigService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T19:40:48.618Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "SiteConfigService.cs",
+              "DocumentMoniker": "C:\\Users\\ASL\\Desktop\\SulyEcom\\SulyEcom.Application\\Features\\Guest\\SiteConfigs\\SiteConfigService.cs",
+              "RelativeDocumentMoniker": "SulyEcom.Application\\Features\\Guest\\SiteConfigs\\SiteConfigService.cs",
+              "ToolTip": "C:\\Users\\ASL\\Desktop\\SulyEcom\\SulyEcom.Application\\Features\\Guest\\SiteConfigs\\SiteConfigService.cs",
+              "RelativeToolTip": "SulyEcom.Application\\Features\\Guest\\SiteConfigs\\SiteConfigService.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAswDwAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T19:36:48.274Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
