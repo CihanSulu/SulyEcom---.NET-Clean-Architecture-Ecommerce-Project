@@ -7,5 +7,8 @@ namespace SulyEcom.Application.Interfaces.Features.Guest.Sliders
     {
         Task<IBaseResult> GetSliders();
         Task<IBaseResult> CreateSliderAsync(CreateSliderRequest Request, CancellationToken cancellationToken);
+        Task<IBaseResult> UpdateSliderAsync(UpdateSliderRequest Request, int Id, CancellationToken cancellationToken);
+        Task<IBaseResult> UpdateSliderRankingAsync(UpdateSliderRankingRequest Request);
+        Task<IBaseResult> DeleteSliderAsync(int Id);
     }
 }

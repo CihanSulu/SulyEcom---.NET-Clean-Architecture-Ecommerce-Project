@@ -23,10 +23,7 @@ namespace SulyEcom.Application.Validators.Base.Address
             return RuleBuilder
                 .MaximumLength(15).WithMessage("Telefon numarası en fazla 15 karakter olmalıdır.")
                 .Matches(@"^(\+90|0)?5\d{9}$")
-                .WithMessage("Geçerli bir telefon numarası giriniz (Örn: 05554443322)")
-                .When(x => !string.IsNullOrWhiteSpace(
-                    ""
-                ));
+                .WithMessage("Geçerli bir telefon numarası giriniz (Örn: 05554443322)");
         }
         public static IRuleBuilderOptions<T, int> ValidatorReceiverCity<T>(this IRuleBuilder<T, int> RuleBuilder)
         {

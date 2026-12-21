@@ -42,7 +42,7 @@ namespace SulyEcom.Persistence.DataAccess.Configurations.Products
                 .HasDefaultValue(false).IsRequired();
 
             builder.ConfigureBaseEntity();
-            builder.HasQueryFilter(x => x.CommentApproved);
+            builder.HasQueryFilter(x => !x.IsDeleted && x.CommentApproved);
 
             builder.HasOne(x => x.Product)
                 .WithMany(x => x.ProductComments)

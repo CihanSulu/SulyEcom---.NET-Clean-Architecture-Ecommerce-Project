@@ -129,5 +129,41 @@ namespace SulyEcom.Application.Features.Guest.Users
             await _UnitOfWork.CommitAsync();
             return BaseResult.Success("Şifre başarıyla güncellendi");
         }
+
+        public async Task<IBaseResult> GetProfile()
+        {
+            var UserInfo = _UserAuthorizationService.GetUser();
+
+            var User = await _UserRepository.GetByIdAsync(UserInfo!.UserID);
+            if (User is null) return BaseResult.Fail("Kullanıcı bulunamadı.", HttpStatusCode.NotFound);
+
+            return BaseResult<UserDto>.Success(_Mapper.Map<UserDto>(User));
+        }
+
+        public async Task<IBaseResult> UpdateProfile(UserUpdateRequest Request)
+        {
+            var UserInfo = _UserAuthorizationService.GetUser();
+
+            var User = await _UserRepository.GetByIdAsync(UserInfo!.UserID);
+            if (User is null) return BaseResult.Fail("Kullanıcı bulunamadı.", HttpStatusCode.NotFound);
+
+            _Mapper.Map(Request, User);
+            await _UnitOfWork.CommitAsync();
+            return BaseResult.Success("Bilgileriniz başarıyla güncellendi");
+        }
+
+        public async Task<IBaseResult> ChangePassword(UserChangePasswordRequest Request)
+        {
+            var UserInfo = _UserAuthorizationService.GetUser();
+
+            var User = await _UserRepository.GetByIdAsync(UserInfo!.UserID);
+            if (User is null) return BaseResult.Fail("Kullanıcı bulunamadı.", HttpStatusCode.NotFound);
+            if (!BCrypt.Net.BCrypt.Verify(Request.UserCurrentPassword, User.UserPassword)) return BaseResult.Fail("Mevcut şifre hatalı.", HttpStatusCode.BadRequest);
+
+            User.UserPassword = BCrypt.Net.BCrypt.HashPassword(Request.UserPassword);
+            await _UnitOfWork.CommitAsync();
+            await _UserRefreshTokenRepository.RemoveOldRefreshTokens(User.UserID);
+            return BaseResult.Success("Şifre başarıyla güncellendi");
+        }
     }
 }

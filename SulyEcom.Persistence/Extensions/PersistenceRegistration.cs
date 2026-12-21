@@ -49,7 +49,7 @@ namespace SulyEcom.Persistence.Extensions
             .WithScopedLifetime());
 
             Services.AddMemoryCache();
-            Services.AddScoped<IMemoryCacheService, MemoryCacheService>();
+            Services.AddSingleton<IMemoryCacheService, MemoryCacheService>();
 
             Services.AddScoped<IUnitOfWork, UnitOfWork>();
             Services.AddScoped<IBaseResult, BaseResult>();

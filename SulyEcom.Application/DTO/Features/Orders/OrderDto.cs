@@ -1,12 +1,13 @@
-﻿using SulyEcom.Application.DTO.Features.Coupons;
+﻿using SulyEcom.Application.DTO.Base;
+using SulyEcom.Application.DTO.Features.Coupons;
 using SulyEcom.Application.DTO.Features.Users;
-using SulyEcom.Domain.Entities.Users;
 using SulyEcom.Domain.Enums.Order;
 
 namespace SulyEcom.Application.DTO.Features.Orders
 {
-    public class OrderDto
+    public class OrderDto : BaseReceiverDto
     {
+        public int OrderID { get; set; }
         public string OrderCode { get; set; } = default!;
         public decimal OrderCartTotal { get; set; }
         public OrderPaymentTypeEnum OrderPaymentType { get; set; }

@@ -62,9 +62,9 @@ namespace SulyEcom.Persistence.DataAccess.Repositories.Products
             };
         }
 
-        public async Task<Product?> GetProductDetailAsync(string slug) =>
+        public async Task<Product?> GetProductDetailAsync(int id) =>
             await _Db.Products
-            .Where(_ => _.ProductSlug == slug)
+            .Where(_ => _.ProductID == id)
             .Include(_ => _.ProductImages!.OrderBy(_ => _.ProductImageRanking))
             .Include(_ => _.ProductDiscounts!.OrderByDescending(_ => _.CreateAt))
             .Include(_ => _.ProductCategories)!.ThenInclude(_ => _.Category)
@@ -94,5 +94,13 @@ namespace SulyEcom.Persistence.DataAccess.Repositories.Products
 
             return affectedRows == 1;
         }
+
+        public async Task IncreaseStockAsync(int productId, int quantity) =>
+            await _Db.Products
+            .IgnoreQueryFilters()
+            .Where(_ => _.ProductID == productId)
+            .ExecuteUpdateAsync(opt => opt
+                .SetProperty(x => x.ProductStock, x => x.ProductStock + quantity)
+                .SetProperty(x => x.UpdateAt, DateTime.Now));
     }
 }

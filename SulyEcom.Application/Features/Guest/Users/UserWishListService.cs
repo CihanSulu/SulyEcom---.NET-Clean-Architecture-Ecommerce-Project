@@ -65,14 +65,13 @@ namespace SulyEcom.Application.Features.Guest.Users
             var Product = await _ProductRepository.GetByIdAsync(ProductID);
             if (Product is null) return BaseResult.Fail("Ürün bulunamadı.", HttpStatusCode.NotFound);
 
-            var CacheKey = $"{CacheBaseKey}{User!.UserID}";
-            var WishList = _UserWishListRepository.Where(_ => _.WishListProductID == ProductID);
+            var WishList = _UserWishListRepository.Where(_ => _.WishListUserID == User!.UserID && _.WishListProductID == ProductID);
             if (WishList is null) return BaseResult.Fail("Ürün kaldırılamadı. Eklenmemiş ürün.", HttpStatusCode.NotFound);
 
             _UserWishListRepository.HardDelete(WishList);
             await _UnitOfWork.CommitAsync();
 
-            _Cache.RemoveByTag($"user-wishlist-{User.UserID}");
+            _Cache.RemoveByTag($"user-wishlist-{User!.UserID}");
             return BaseResult.Success("Ürün başarıyla kaldırıldı.");
         }
 
@@ -83,13 +82,12 @@ namespace SulyEcom.Application.Features.Guest.Users
             var Product = await _ProductRepository.GetByIdAsync(ProductID);
             if (Product is null) return BaseResult.Fail("Ürün bulunamadı.", HttpStatusCode.NotFound);
 
-            var CacheKey = $"{CacheBaseKey}{User!.UserID}";
-            var WishList = await _UserWishListRepository.AnyAsync(_ => _.WishListProductID == ProductID);
+            var WishList = await _UserWishListRepository.AnyAsync(_ => _.WishListUserID == User!.UserID && _.WishListProductID == ProductID);
             if (WishList) return BaseResult.Fail("Aynı ürün daha önce eklenmiş.", HttpStatusCode.BadRequest);
 
             var newWishList = new UserWishList()
             {
-                WishListUserID = User.UserID,
+                WishListUserID = User!.UserID,
                 WishListProductID = ProductID
             };
 

@@ -2,6 +2,7 @@
 {
     public class ProductImageDto
     {
+        public int ProductImageID { get; set; }
         public string ProductImageMediumPath { get; set; } = default!;
         public string ProductImageLargePath { get; set; } = default!;
         public string ProductImageThumbnailPath { get; set; } = default!;

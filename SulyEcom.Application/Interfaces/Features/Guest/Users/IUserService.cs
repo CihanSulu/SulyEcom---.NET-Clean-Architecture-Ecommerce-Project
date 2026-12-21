@@ -11,5 +11,8 @@ namespace SulyEcom.Application.Interfaces.Features.Guest.Users
         Task<IBaseResult> ForgotPasswordCreateKey(UserSendForgotPasswordRequest Request);
         Task<IBaseResult> ForgotPasswordKeyCheck(string Key);
         Task<IBaseResult> ReplacePassword(string Key, UserUpdatePasswordRequest Request);
+        Task<IBaseResult> GetProfile();
+        Task<IBaseResult> UpdateProfile(UserUpdateRequest Request);
+        Task<IBaseResult> ChangePassword(UserChangePasswordRequest Request);
     }
 }

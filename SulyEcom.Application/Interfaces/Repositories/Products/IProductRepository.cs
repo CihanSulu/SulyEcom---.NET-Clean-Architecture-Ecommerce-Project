@@ -8,8 +8,9 @@ namespace SulyEcom.Application.Interfaces.Repositories.Products
     {
         Task<PagedResult<Product>> GetProductsAsync(PaginationParams paginationParams);
         Task<PagedResult<Product>> GetProductsByCategoryAsync(PaginationParams paginationParams, int categoryId);
-        Task<Product?> GetProductDetailAsync(string slug);
+        Task<Product?> GetProductDetailAsync(int id);
         Task<List<Product>> GetProductsForOrderAsync(IEnumerable<int> productIds, CancellationToken cancellationToken = default);
         Task<bool> DecreaseStockAsync(int productId, int quantity, CancellationToken cancellationToken = default);
+        Task IncreaseStockAsync(int productId, int quantity);
     }
 }

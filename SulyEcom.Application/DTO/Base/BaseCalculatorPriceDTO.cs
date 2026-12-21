@@ -17,7 +17,7 @@ namespace SulyEcom.Application.DTO.Base
                     return finalPrice;
                 }
 
-                foreach (var discount in ProductDiscounts)
+                foreach (var discount in ProductDiscounts.OrderByDescending(_ => _.ProductDiscountID))
                 {
                     if (discount.ProductDiscountType == DiscountTypeEnum.Fixed)
                     {

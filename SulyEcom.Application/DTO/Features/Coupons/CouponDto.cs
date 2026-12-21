@@ -4,6 +4,7 @@ namespace SulyEcom.Application.DTO.Features.Coupons
 {
     public class CouponDto
     {
+        public int CouponID { get; set; }
         public string CouponCode { get; set; } = default!;
         public string? CouponDescription { get; set; }
         public DiscountTypeEnum CouponType { get; set; }

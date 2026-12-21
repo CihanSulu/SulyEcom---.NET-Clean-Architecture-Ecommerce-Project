@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using SulyEcom.Application.DTO.Base;
+using SulyEcom.Application.DTO.Features.Orders;
 using SulyEcom.Application.DTO.Features.Products;
 using SulyEcom.Application.DTO.Features.Users;
 using SulyEcom.Application.Interfaces.Authorization;
@@ -42,6 +43,71 @@ namespace SulyEcom.Application.Features.Guest.Orders
             public decimal LineTotal => UnitPrice * Quantity;
         }
         private sealed record CouponResult(Coupon? Coupon, decimal Discount, string? Error);
+
+        public async Task<IBaseResult> GetOrders(PaginationParams Query)
+        {
+            var Orders = await _OrderRepository.GetOrdersAsync(Query);
+            return BaseResult<PagedResult<OrderDto>>.Success(MapOrders(Orders));
+        }
+
+        public async Task<IBaseResult> GetOrderDetail(int Id)
+        {
+            var Order = await _OrderRepository.GetOrderDetailAsync(Id);
+            if (Order is null) return BaseResult.Fail("Sipariş bulunamadı.", HttpStatusCode.NotFound);
+
+            return BaseResult<OrderDto>.Success(_Mapper.Map<OrderDto>(Order));
+        }
+
+        public async Task<IBaseResult> GetUserOrders(PaginationParams Query)
+        {
+            var User = _UserAuthorizationService.GetUser();
+
+            var Orders = await _OrderRepository.GetOrdersAsync(Query, User!.UserID);
+            return BaseResult<PagedResult<OrderDto>>.Success(MapOrders(Orders));
+        }
+
+        public async Task<IBaseResult> GetUserOrderDetail(string OrderCode)
+        {
+            var User = _UserAuthorizationService.GetUser();
+
+            var Order = await _OrderRepository.GetOrderDetailAsync(OrderCode, User!.UserID);
+            if (Order is null) return BaseResult.Fail("Sipariş bulunamadı.", HttpStatusCode.NotFound);
+
+            return BaseResult<OrderDto>.Success(_Mapper.Map<OrderDto>(Order));
+        }
+
+        public async Task<IBaseResult> UpdateOrderType(UpdateOrderTypeRequest Request, int Id)
+        {
+            var Order = await _OrderRepository.GetOrderDetailAsync(Id);
+            if (Order is null) return BaseResult.Fail("Sipariş bulunamadı.", HttpStatusCode.NotFound);
+            if (Order.OrderType is OrderTypeEnum.Cancelled or OrderTypeEnum.Return)
+                return BaseResult.Fail("İptal veya iade edilmiş siparişin durumu değiştirilemez.", HttpStatusCode.BadRequest);
+
+            await _UnitOfWork.BeginTransactionAsync();
+            try
+            {
+                if (!await _OrderRepository.UpdateOrderTypeAsync(Id, Order.OrderType, Request.OrderType))
+                {
+                    await _UnitOfWork.RollbackTransactionAsync();
+                    return BaseResult.Fail("Sipariş durumu değişmiş. Lütfen tekrar deneyin.", HttpStatusCode.Conflict);
+                }
+
+                if (Request.OrderType is OrderTypeEnum.Cancelled or OrderTypeEnum.Return)
+                {
+                    foreach (var Item in Order.OrderItems.OrderBy(_ => _.OrderItemProductID))
+                        await _ProductRepository.IncreaseStockAsync(Item.OrderItemProductID, Item.OrderItemQuantity);
+                }
+
+                await _UnitOfWork.CommitTransactionAsync();
+            }
+            catch
+            {
+                await _UnitOfWork.RollbackTransactionAsync();
+                throw;
+            }
+
+            return BaseResult.Success("Sipariş durumu başarıyla güncellendi.");
+        }
 
         public async Task<IBaseResult> CreateOrder(CreateOrderRequest Request)
         {
@@ -255,6 +321,14 @@ namespace SulyEcom.Application.Features.Guest.Orders
 
             return new CouponResult(Coupon, Discount, null);
         }
+
+        private PagedResult<OrderDto> MapOrders(PagedResult<Order> Orders) => new PagedResult<OrderDto>()
+        {
+            Items = _Mapper.Map<List<OrderDto>>(Orders.Items),
+            TotalItems = Orders.TotalItems,
+            Page = Orders.Page,
+            PageSize = Orders.PageSize
+        };
 
         private static CouponResult Invalid(string Error) => new(null, 0, Error);
 

@@ -1,10 +1,9 @@
-﻿using SulyEcom.Domain.Entities.Categories;
-using SulyEcom.Domain.Entities.Products;
+﻿using SulyEcom.Application.DTO.Features.Categories;
 
 namespace SulyEcom.Application.DTO.Features.Products
 {
     public class ProductCategoryDto
     {
-        public ProductListDto Product { get; set; } = default!;
+        public CategoryDto Category { get; set; } = default!;
     }
 }

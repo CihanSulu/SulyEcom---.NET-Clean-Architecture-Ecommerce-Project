@@ -1,2 +1,0 @@
-wwwroot\uploads\config\favicon.png
-wwwroot\uploads\config\logo.jpg

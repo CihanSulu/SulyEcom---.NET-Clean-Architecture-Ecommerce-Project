@@ -5,6 +5,7 @@ namespace SulyEcom.Application.DTO.Features.Slider
 {
     public class SliderDTO : IBaseDTO
     {
+        public int SliderID { get; set; }
         public string? SliderTitle { get; set; }
         public string? SliderDescription { get; set; }
         public string? SliderUrl { get; set; }

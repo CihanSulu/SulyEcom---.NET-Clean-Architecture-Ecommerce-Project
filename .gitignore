@@ -1,0 +1,40 @@
+# Derleme çıktıları
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+publish/
+
+# Visual Studio, VS Code, Rider
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+
+# Test sonuçları
+TestResults/
+*.trx
+*.coverage
+
+# Yerel veritabanı, log ve gizli ayarlar
+*.mdf
+*.ldf
+*.log
+.env
+appsettings.Local.json
+
+# Kullanıcıların yüklediği dosyalar
+SulyEcom.API/wwwroot/uploads/
+
+# İşletim sistemi
+Thumbs.db
+Desktop.ini
+.DS_Store
